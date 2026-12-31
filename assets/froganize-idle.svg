@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
-  <title id="title">蛙仔抱着文件夹</title><desc id="desc">Froganize 的基础矢量姿态</desc>
+  <title id="title">The frog holds a folder</title><desc id="desc">Froganize in its resting pose</desc>
   <g stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="128" cy="226" rx="72" ry="12" fill="#173B79" opacity=".10"/>
     <path d="M40 100C40 58 64 35 91 35c17 0 22 18 37 18s20-18 37-18c27 0 51 23 51 65v68c0 37-24 58-55 58H95c-31 0-55-21-55-58z" fill="#F7D86A"/>

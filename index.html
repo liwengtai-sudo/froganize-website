@@ -1,4 +1,108 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Froganize is an open-source desktop organizer with optional bring-your-own-key screenshot naming."><title>A little order for your desktop · Froganize</title><link rel="stylesheet" href="styles.css"></head><body>
-<header><nav aria-label="Main"><a class="brand" href="index.html">Froganize</a><div><a href="download.html">Get started</a><a href="help.html">Guide</a><a href="https://github.com/liwengtai-sudo/Froganize-Community">GitHub ↗</a></div></nav></header><main><section class="hero"><div><p class="label">THE OPEN-SOURCE DESKTOP COMPANION</p><h1>A little order.<br>A calmer desktop.</h1><p class="lead">Turn loose files into a monthly timeline. Preview the move, tidy up, and undo it when you need to.</p><a class="button" href="download.html">Get the source</a> <a class="textlink" href="help.html">How it works →</a></div><img width="430" height="430" src="assets/froganize-3d-idle.png" alt="The yellow Froganize frog holding a blue folder"></section><section class="grid"><article><small>01 / ORGANIZE</small><h2>Keep files local.</h2><p>Your desktop organizer works without an account or an internet connection.</p></article><article><small>02 / NAME</small><h2>Bring your own key.</h2><p>On Mac, opt in to send screenshots from a folder you choose directly to your vision provider.</p></article><article><small>03 / MAKE</small><h2>Make it yours.</h2><p>Read the source, change the workflow, or share your own build under the MIT license.</p></article></section></main>
-<footer><span>Froganize · Community edition</span><div><a href="privacy.html">Privacy</a><a href="terms.html">License</a><a href="changelog.html">Project notes</a></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://www.froganize.com/">
+  <meta name="theme-color" content="#f7f5ec">
+  <meta name="description" content="Meet Froganize, the open-source desktop frog. Tidy files by month, undo a move, or name screenshots with your own AI key.">
+  <title>A little desktop magic · Froganize</title>
+  <link rel="icon" href="./assets/froganize-mark.svg">
+  <link rel="preload" as="image" href="./assets/froganize-3d-idle.png">
+  <link rel="stylesheet" href="./story.css?v=type-7">
+  <script type="module" src="./story.js?v=heiti-8"></script>
+</head>
+<body data-font="heiti">
+  <a class="skip-link" href="#transcript">Skip to features</a>
+  <header class="masthead">
+    <a class="brand" href="#story-scroll" aria-label="Froganize, back to the beginning"><img src="./assets/froganize-mark.svg" width="32" height="32" alt=""><span>Froganize</span></a>
+    <div class="header-actions"><a class="text-button" href="https://github.com/liwengtai-sudo/Froganize-Community">Get Froganize ↗</a>
+      <details id="font-picker" class="font-picker"><summary>Type</summary>
+        <div class="font-options" role="group" aria-label="Choose a headline style">
+          <button data-font-choice="clear" aria-pressed="false"><span class="font-sample">A little magic</span><span class="font-description">Clear sans <small>Clean and open</small></span></button>
+          <button data-font-choice="lanting" aria-pressed="false"><span class="font-sample">A little magic</span><span class="font-description">Wide sans <small>Room to breathe</small></span></button>
+          <button data-font-choice="heiti" aria-pressed="true"><span class="font-sample">A little magic</span><span class="font-description">Compact sans <small>Crisp and direct</small></span></button>
+          <button data-font-choice="humanist" aria-pressed="false"><span class="font-sample">A little magic</span><span class="font-description">Humanist <small>Soft and friendly</small></span></button>
+          <button data-font-choice="serif" aria-pressed="false"><span class="font-sample">A little magic</span><span class="font-description">Book serif <small>Quiet and classic</small></span></button>
+          <button data-font-choice="hand" aria-pressed="false"><span class="font-sample">A little magic</span><span class="font-description">Handwritten <small>Warm and informal</small></span></button>
+        </div>
+      </details><a class="text-button" href="./features.html">Features</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="story-scroll" class="story-scroll">
+      <section id="stage" class="stage" aria-label="Six scenes with the Froganize frog">
+        <div class="ambient ambient-warm" aria-hidden="true"></div><div class="ambient ambient-blue" aria-hidden="true"></div>
+        <div class="story-copy-mask">
+        <div class="scene-copy" data-copy="0">
+          <h1>Desktop feeling <span class="accent-word">crowded?</span></h1>
+        </div>
+        <div class="scene-copy" data-copy="1" aria-hidden="true" inert>
+          <h2>Meet your <span class="accent-word">frog</span>.</h2>
+        </div>
+        <div class="scene-copy" data-copy="2" aria-hidden="true" inert>
+          <h2><span class="accent-word">One click</span> to tidy.</h2>
+          <p class="scene-detail">Filed by month. Folders stay together.</p>
+        </div>
+        <div class="scene-copy" data-copy="3" aria-hidden="true" inert>
+          <h2>A screenshot<br>with a <span class="accent-word">real name.</span></h2>
+          <button id="rename" class="inline-button action-capsule" aria-describedby="photo-example">Try it again <span class="action-icon" aria-hidden="true">↻</span></button>
+          <span id="photo-example" class="sr-only">Example: rename Screenshot 10.32.08.png to Teton lake reflection.png.</span>
+        </div>
+        <div class="scene-copy" data-copy="4" aria-hidden="true" inert>
+          <h2><span class="accent-word">Changed your mind?</span><br>Undo it.</h2>
+          <button id="undo" class="inline-button action-capsule"><span id="undo-label">Undo last tidy</span><span class="action-icon" aria-hidden="true">↶</span></button>
+        </div>
+        <div class="scene-copy" data-copy="5" aria-hidden="true" inert>
+          <h2>A little <br><span class="accent-word">desktop magic.</span></h2>
+          <div class="release-actions"><a id="store-link" class="store-link" href="https://github.com/liwengtai-sudo/Froganize-Community" title="Get the source on GitHub"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="22" height="16" rx="3"/><path d="M10 25h8m-4-5v5m0-16v7m-3-3 3 3 3-3"/></svg><span>Get it on GitHub<small id="store-state">Open-source project</small></span><span class="store-arrow" aria-hidden="true">↗</span></a><button id="product" class="product-preview-button">See the app <span aria-hidden="true">↗</span></button></div>
+        </div>
+        </div>
+
+        <div class="world-viewport" aria-hidden="true">
+          <div id="world" class="world">
+            <div id="sun-disc" class="sun-disc"><div class="orbit orbit-one"></div></div>
+            <div id="floor" class="floor"><div class="floor-grid"></div></div>
+            <div id="desk-edge" class="desk-edge"></div>
+            <svg id="magic-trails" class="magic-trails" viewBox="0 0 1000 750"><defs><linearGradient id="trail" x1="0" x2="1"><stop stop-color="#f0c454" stop-opacity="0"/><stop offset=".5" stop-color="#dca93c"/><stop offset="1" stop-color="#eab955" stop-opacity="0"/></linearGradient></defs><path d="M180 550 Q320 80 760 330"/><path d="M100 430 Q370 0 740 400"/><path d="M290 630 Q420 150 690 260"/></svg>
+            <div id="shelf" class="shelf"><div class="shelf-heading"><span>By month</span><span>2026</span></div><div class="shelf-grid" id="shelf-grid"></div><div class="shelf-feet"></div></div>
+            <div id="files" class="files"></div>
+            <div id="wand" class="wand"><div class="wand-stick"></div><div class="wand-head"><i></i></div><div class="wand-glow"></div></div>
+            <div id="frog-shadow" class="frog-shadow"></div>
+            <div id="frog" class="frog"><img id="pose-idle" src="./assets/froganize-3d-idle.png" width="1254" height="1254" alt=""><img id="pose-magic" src="./assets/froganize-3d-organizing.png" width="1254" height="1254" alt=""><img id="pose-calendar" src="./assets/froganize-3d-calendar.png" width="1254" height="1254" alt=""><img id="pose-success" src="./assets/froganize-3d-success.png" width="1254" height="1254" alt=""></div>
+            <div id="sparkles" class="sparkles"></div>
+            <div id="screenshot" class="screenshot photo-window">
+              <div class="screenshot-toolbar"><span><i></i><i></i><i></i></span><span>Screenshot preview</span><span>•••</span></div>
+              <div class="photo-glass"><img src="./assets/teton-reflection.webp" width="1952" height="1292" alt="Snowy peaks and shoreline trees reflected in a still lake"><div id="scan-line" class="photo-sweep"></div></div>
+              <div class="filename photo-filename"><span class="filename-icon">↳</span><span class="names"><span id="old-name">Screenshot 10.32.08.png</span><span id="new-name">Teton lake reflection.png</span></span><span class="photo-scan-status" id="photo-scan-status"></span></div>
+            </div>
+            <div id="calendar" class="calendar"><div class="calendar-top"><span>Tidy history</span><span>‹ &nbsp; ›</span></div><div class="calendar-month">2026<span>November</span></div><div class="calendar-week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div id="calendar-days" class="calendar-days"></div><div class="calendar-record"><span class="record-icon">↳</span><span>Nov 17 · Last tidy<strong id="record-state">3 items filed. Original locations saved.</strong></span><span id="record-check">✓</span></div></div>
+            <div id="app-window" class="app-window"><div class="app-window-bar"><span class="traffic"><i></i><i></i><i></i></span><span>Froganize · Desktop app</span><span>↗</span></div><img src="./assets/native-dashboard.png" width="1920" height="1280" alt=""></div>
+          </div>
+        </div>
+
+        <p id="status" class="sr-only" role="status" aria-live="polite">Scene one: a crowded desktop.</p>
+      </section>
+      <div id="copy-flow" class="story-copy-flow"></div>
+    </div>
+    <section id="transcript" class="transcript" tabindex="-1">
+      <h2>What the frog actually does</h2>
+      <dl class="product-notes">
+        <div><dt>Tidy, don't delete.</dt><dd>Froganize checks the top level of your desktop and files eligible items by the month they were last modified. Folders move whole. Existing files are never overwritten.</dd></div>
+        <div><dt>Give screenshots a name you can find.</dt><dd>On Mac, choose a folder, enter your own vision provider's API key, then opt in. Matching screenshots go directly to that provider for naming. Ordinary file organization needs neither AI nor an account.</dd></div>
+        <div><dt>Find a batch. Take it back.</dt><dd>Open the calendar to see what moved and where. Undo restores the latest outstanding batch; it does not roll back an arbitrary date.</dd></div>
+      </dl>
+      <details class="preview-notes"><summary>Privacy and demo notes</summary><p>This story uses sample files and a preset photograph. It never reads your desktop, uploads screenshots, or makes AI calls. In the app, optional screenshot naming uses your provider's pricing and data policies. Your API key stays in macOS Keychain.</p><p>Grand Teton photograph: Cecil W. Stoughton, National Park Service History Collection.</p><p>Froganize is distributed as source code under the MIT license. No sign-up, subscription, or cloud credits.</p></details>
+      <p><a href="./features.html">Explore all features →</a> · <a href="https://github.com/liwengtai-sudo/Froganize-Community">Get the source on GitHub ↗</a></p><div class="ending-actions"><button id="motion" class="text-button" aria-pressed="false">Reduce motion</button><button class="text-button" data-go="0">Back to the start ↗</button></div>
+    </section>
+  </main>
+
+  <footer id="transport" class="transport" aria-label="Story playback controls">
+    <div class="transport-top"><button id="play" class="play-button" aria-label="Play story" aria-pressed="false"><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg><span id="play-label" class="sr-only">Play story</span></button><nav id="chapter-nav" class="chapter-nav" aria-label="Story chapters"><button data-go="0" aria-label="A crowded desktop" title="A crowded desktop" aria-current="step"></button><button data-go="1" aria-label="Meet the frog" title="Meet the frog"></button><button data-go="2" aria-label="One click to tidy" title="One click to tidy"></button><button data-go="3" aria-label="Name a screenshot" title="Name a screenshot"></button><button data-go="4" aria-label="Undo last tidy" title="Undo last tidy"></button><button data-go="5" aria-label="Meet the app" title="Meet the app"></button></nav></div>
+    <label class="sr-only" for="scrubber">Scrub through the story</label><input id="scrubber" type="range" min="0" max="5000" value="0" step="1" aria-valuetext="Scene one: a crowded desktop"><div class="scrub-track" aria-hidden="true"><i id="scrub-fill"></i></div>
+  </footer>
+  <dialog id="product-dialog"><button id="close-dialog" class="dialog-close" aria-label="Close desktop preview">×</button><h2>Inside the desktop app</h2><img src="./assets/native-dashboard.png" width="1920" height="1280" alt="The English Froganize app showing the desktop organizer, calendar and screenshot naming tools"><p>The desktop app with synthetic sample files. No personal files are shown.</p></dialog>
+  <noscript><style>.story-scroll{display:none}.transcript{margin-top:100px}.transport{display:none}</style></noscript>
+</body>
+</html>
