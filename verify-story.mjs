@@ -10,6 +10,14 @@ const js = await readFile(join(root,"story.js"),"utf8");
 const css = await readFile(join(root,"story.css"),"utf8");
 let assertions = 0;
 const check = (condition, message) => { assert.ok(condition,message); assertions++; };
+const book = html.match(/<section id="frog-story"[\s\S]*?<\/section>/)?.[0] || "";
+check(html.includes('href="#frog-story">Our story</a>'), "The masthead links straight to the illustrated story");
+check((book.match(/class="frog-book-page"/g)||[]).length===4,"All four original story chapters appear on the homepage");
+for (const [i, name] of ["chaos","wand","learning","master"].entries()) {
+  const stem = "story-0" + (i+1) + "-" + name;
+  check(book.includes(stem+".jpg") && book.includes(stem+"-768.jpg"), "Original responsive artwork: "+name);
+  check((await stat(join(root,"assets/responsive/"+stem+"-768.jpg"))).isFile(), "Mobile artwork exists: "+name);
+}
 check((html.match(/class="scene-copy"/g)||[]).length===6,"Six story chapters");
 check((html.match(/data-copy="[0-5]"/g)||[]).length===6,"Unique chapter indexes");
 for (const id of ["play","scrubber","rename","undo","motion","product","product-dialog","transcript","font-picker","store-link","store-state"]) check(html.includes(`id="${id}"`),`Control ${id}`);

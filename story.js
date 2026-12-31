@@ -4,7 +4,8 @@ import { storyLayout, progressForScroll, scrollForProgress, copyOffset, sceneFor
 (() => {
   "use strict";
   history.scrollRestoration = "manual";
-  if (location.hash !== "#transcript") window.scrollTo(0,0);
+  const readingSection = () => ["#transcript", "#frog-story"].includes(location.hash);
+  if (!readingSection()) window.scrollTo(0,0);
   const $ = (id) => document.getElementById(id);
   const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
   const mix = (a, b, p) => a + (b - a) * p;
@@ -368,7 +369,7 @@ import { storyLayout, progressForScroll, scrollForProgress, copyOffset, sceneFor
   $("play").addEventListener("click",togglePlay);
   document.querySelectorAll("[data-go]").forEach(button => button.addEventListener("click",() => goTo(Number(button.dataset.go))));
   document.querySelector(".brand").addEventListener("click",event => { event.preventDefault(); goTo(0); });
-  document.querySelectorAll('a[href="#transcript"]').forEach(link => link.addEventListener("click",interrupt));
+  document.querySelectorAll('a[href="#transcript"],a[href="#frog-story"]').forEach(link => link.addEventListener("click",interrupt));
   $("scrubber").addEventListener("input",event => goTo(Number(event.target.value)/1000,0));
   $("motion").addEventListener("click",() => { reduced = !reduced; syncReduced(); });
   reduceQuery.addEventListener("change",event => { reduced = event.matches; syncReduced(); });
@@ -395,9 +396,10 @@ import { storyLayout, progressForScroll, scrollForProgress, copyOffset, sceneFor
     if($("font-picker").open) {userIntervened=true;autoStartPending=false;setPlaying(false);}
   });
   syncReduced(); fit();
-  Promise.all([...document.images].map(img => img.decode().catch(() => {}))).then(() => {
+  if (readingSection()) document.querySelector(location.hash)?.scrollIntoView();
+  Promise.all([...document.querySelectorAll("#stage img")].map(img => img.decode().catch(() => {}))).then(() => {
     document.body.dataset.ready="true";fit();
-    if(parameters.get("autoplay")!=="0"&&!reduced&&!userIntervened&&location.hash!=="#transcript") {
+    if(parameters.get("autoplay")!=="0"&&!reduced&&!userIntervened&&!readingSection()) {
       if(document.hidden) autoStartPending=true;else setPlaying(true);
     }
   });

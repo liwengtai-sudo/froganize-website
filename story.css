@@ -187,3 +187,19 @@ body[data-font=hand] .scene-copy h1,body[data-font=hand] .scene-copy h2{letter-s
 .scene-copy h1,.scene-copy h2{text-wrap:balance;overflow-wrap:normal;word-break:normal}
 .header-actions a.text-button{text-decoration:none;color:inherit}
 @media(max-width:480px){.masthead{gap:6px}.header-actions{gap:10px}.header-actions .text-button{font-size:11px}.brand{gap:5px}.calendar-record strong{font-size:10px}}
+
+/* The illustrated origin story is read at the visitor's own pace. */
+.frog-book{position:relative;z-index:20;background:#faf7ef;color:#273e49;padding:clamp(4rem,9vw,8rem) max(6%,calc((100% - 1080px)/2));scroll-margin-top:64px}
+.frog-book-intro{max-width:42rem;margin:0 auto clamp(3rem,6vw,5rem);text-align:center}
+.frog-book .frog-book-kicker{font:650 .75rem/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#606d61}
+.frog-book h2,.frog-book h3{font-family:Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.frog-book h2{font-size:clamp(2.2rem,5vw,4rem);margin:.35em 0}
+.frog-book p:not(.frog-book-kicker){font-size:clamp(1rem,1.6vw,1.18rem);line-height:1.7;color:#495e65}
+.frog-book-pages{display:grid;gap:clamp(2.5rem,6vw,5rem)}
+.frog-book-page{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,5vw,4rem)}
+.frog-book-art{margin:0}.frog-book-art img{display:block;width:100%;height:auto;border-radius:1.25rem}
+.frog-book h3{font-size:clamp(1.7rem,3.4vw,2.8rem);margin:.3em 0}
+.frog-book-next{display:inline-block;margin-top:3rem;color:#234e64;text-underline-offset:.24em}
+@media(min-width:701px){.frog-book-page:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.frog-book-page:nth-child(even) .frog-book-art{grid-column:2;grid-row:1}.frog-book-page:nth-child(even) .frog-book-copy{grid-column:1;grid-row:1}}
+@media(max-width:700px){.frog-book-page{grid-template-columns:1fr;gap:.65rem}.frog-book-intro{text-align:left}.frog-book-copy>p:last-child{margin-bottom:0}}
+@media(max-width:430px){.masthead{padding-inline:3%}.header-actions{gap:8px}.masthead .brand img{width:24px;height:24px}.masthead .brand{font-size:15px}}
