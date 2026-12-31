@@ -1,7 +1,3 @@
 # Froganize website
 
-Public marketing pages and browser-visible assets only.
-The desktop application and backend source remain in a separate private repository.
-No model keys, server configuration, private history, accounts, billing backend or install packages are included.
-
-Site: https://www.froganize.com/
+Static English pages for the community edition. Serve this folder with any static web server. There are no forms, login scripts, analytics, or runtime dependencies. The legacy account and pricing URLs explain the move to open source.
